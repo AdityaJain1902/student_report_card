@@ -1,0 +1,86 @@
+{% extends "report/base.html" %}
+
+{% block start %}
+<div class="container mt-5">
+
+    <!-- SEARCH FORM -->
+    <form method="get" class="mb-4">
+        <div class="input-group w-50">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by name"
+                value="{{ search|default:'' }}"
+            >
+            <button class="btn btn-success" type="submit">
+                Search
+            </button>
+        </div>
+    </form>
+
+    <!-- STUDENTS TABLE -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in queryset %}
+            <tr>
+                <th>{{ forloop.counter }}</th>
+                <td>
+                    <a href="/see_marks/{{student.student_id}}">
+                        {{student.student_id}}
+                    </a> 
+                </td>
+                <td>{{ student.student_name }}</td>
+                <td>{{ student.student_email }}</td>
+                <td>{{ student.department.department }}</td>
+                <td>{{ student.student_age }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No students found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- PAGINATION -->
+    <div class="pagination mt-4 d-flex align-items-center gap-3">
+
+        {% if queryset.has_previous %}
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page=1">&laquo; First</a>
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.previous_page_number }}">
+               Previous
+            </a>
+        {% endif %}
+
+        <span class="fw-bold">
+            Page {{ queryset.number }} of {{ queryset.paginator.num_pages }}
+        </span>
+
+        {% if queryset.has_next %}
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.next_page_number }}">
+               Next
+            </a>
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.paginator.num_pages }}">
+               Last &raquo;
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

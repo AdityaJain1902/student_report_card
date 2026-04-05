@@ -1,0 +1,66 @@
+{% extends "report/base.html" %}
+
+{% block start %}
+<div class="container mt-5">
+
+    {% if report_card %}
+    <h4>Rank: {{ report_card.student_rank }}</h4>
+    <h4>Total: {{ total_marks.total_marks }}</h4>
+    <p>Date: {{ report_card.date_of_report_card_generation }}</p>
+{% else %}
+    <p>Report card not generated</p>
+{% endif %}
+
+
+    <!-- STUDENTS TABLE -->
+    <table class="table table-striped">
+        
+        <tbody>
+            {% for marks in queryset %}
+            <tr>
+                <th>{{ forloop.counter }}</th>
+                <td>
+                    
+                       <b> {{marks.subject.subject_name}} </b>
+                </td>
+                <td>{{ marks.marks }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No students found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- PAGINATION -->
+    <div class="pagination mt-4 d-flex align-items-center gap-3">
+
+        {% if queryset.has_previous %}
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page=1">&laquo; First</a>
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.previous_page_number }}">
+               Previous
+            </a>
+        {% endif %}
+
+        <span class="fw-bold">
+            Page {{ queryset.number }} of {{ queryset.paginator.num_pages }}
+        </span>
+
+        {% if queryset.has_next %}
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.next_page_number }}">
+               Next
+            </a>
+            <a class="btn btn-outline-primary btn-sm"
+               href="?search={{ search }}&page={{ queryset.paginator.num_pages }}">
+               Last &raquo;
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}
